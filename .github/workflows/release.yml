@@ -23,7 +23,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: sodium, json
+          extensions: sodium, json, pdo_sqlite
           coverage: none
       - run: composer install --no-interaction --no-progress && vendor/bin/phpunit
       - uses: actions/setup-node@v4

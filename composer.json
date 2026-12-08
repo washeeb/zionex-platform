@@ -1,14 +1,17 @@
 {
     "name": "synclytics/zionex-platform",
-    "description": "ZionEX Platform: the parts every ZionEX app shares (licensing first).",
+    "description": "ZionEX Platform: the parts every ZionEX app shares (licensing, audit trail and outbox).",
     "type": "library",
     "license": "proprietary",
     "require": {
         "php": "^8.4",
         "ext-json": "*",
-        "ext-sodium": "*"
+        "ext-sodium": "*",
+        "illuminate/database": "^13.0",
+        "illuminate/support": "^13.0"
     },
     "require-dev": {
+        "orchestra/testbench": "^11.3",
         "phpunit/phpunit": "^12.0"
     },
     "autoload": {
@@ -19,6 +22,13 @@
     "autoload-dev": {
         "psr-4": {
             "ZionEX\\Platform\\Tests\\": "php/tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ZionEX\\Platform\\PlatformServiceProvider"
+            ]
         }
     },
     "scripts": {

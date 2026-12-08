@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+- **Audit trail and outbox** (`ZionEX\Platform\Audit`, Laravel), as in the Suite:
+  - `AuditLog`: a tamper-evident HMAC chain per tenant, written inside the change's transaction; secrets and the
+    model's `auditRedacted()` fields are never stored. On PostgreSQL the table refuses updates and deletes.
+  - `AuditVerifier`: finds altered, missing or re-ordered rows.
+  - `Outbox`: an event with a snapshot of the record, stored with the change.
+  - `Recorder`: change + audit row + outbox event in one transaction, with an app guard (such as "read-only
+    licence") before every change.
+  - `PlatformServiceProvider` (auto-discovered): config `zionex.audit_key` / `zionex.node_id` and the migration.
+- The package now needs `illuminate/database` and `illuminate/support` 13. Licensing still works without Laravel.
+- CI runs the tests on SQLite and PostgreSQL.
+
 ## 0.1.0
 
 ### Added
