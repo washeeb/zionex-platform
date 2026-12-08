@@ -4,7 +4,7 @@ The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Eccle
 
 | Package | What it is | Install |
 |---|---|---|
-| `synclytics/zionex-platform` (Composer) | PHP 8.4. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules | Composer, from this Git repo |
+| `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder | Composer, from this Git repo |
 | `@washeeb/zionex-tokens` (npm) | Brand and edition colours, as JS and CSS variables | npm, from GitHub Packages |
 
 **Rule:** code moves here from the Suite **only when a second app needs it** (owner decision 2026-12-06), so neither
@@ -47,6 +47,19 @@ $status = LicenceRules::evaluate($payload, new LicenceContext(
 
 The rules do no database or network work: the app reads its own state and passes it in. They match the Suite's
 `LicenseManager` message for message; `LicenseKeyTest` checks a key signed by the Suite verifies here byte for byte.
+
+### Audit trail and outbox
+
+Set `ZIONEX_AUDIT_KEY` (a long random secret, kept like a password) and `ZIONEX_NODE_ID`, run the migrations, then
+change data only through the recorder:
+
+```php
+$recorder = app(\ZionEX\Platform\Audit\Recorder::class);
+$recorder->guardWith(fn () => $licence->assertWritable());           // once, at boot
+$recorder->save(Actor::system($churchId, 'Installer'), $assembly, 'assembly.created');
+```
+
+`tenant_id` has no foreign key in the package's tables; each app keeps its own tenant table.
 
 ## Versions
 
