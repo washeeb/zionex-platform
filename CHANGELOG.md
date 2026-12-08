@@ -11,6 +11,8 @@
   - `Recorder`: change + audit row + outbox event in one transaction, with an app guard (such as "read-only
     licence") before every change.
   - `PlatformServiceProvider` (auto-discovered): config `zionex.audit_key` / `zionex.node_id` and the migration.
+- `Licensing\MachineFingerprint`: the server's identity for binding a licence (OS machine id and the PostgreSQL
+  cluster id, hashed), as in the Suite.
 - The package now needs `illuminate/database` and `illuminate/support` 13. Licensing still works without Laravel.
 - CI runs the tests on SQLite and PostgreSQL.
 
