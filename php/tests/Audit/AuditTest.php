@@ -119,6 +119,7 @@ final class AuditTest extends TestCase
         $this->assertSame(0, DB::table('audit_events')->count());
 
         $rec->guardWith(fn () => throw new RuntimeException('read-only'));
+        $this->assertSame($rec, app(Recorder::class), 'the guard applies to every use of the recorder');
         $this->expectExceptionMessage('read-only');
         $rec->save($this->actor(), new Thing(['name' => 'x']), 'thing.created');
     }
