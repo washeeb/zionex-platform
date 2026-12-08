@@ -1,0 +1,69 @@
+# ZionEX Platform
+
+The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Ecclesia. Private to SyncLytics.
+
+| Package | What it is | Install |
+|---|---|---|
+| `synclytics/zionex-platform` (Composer) | PHP 8.4. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules | Composer, from this Git repo |
+| `@washeeb/zionex-tokens` (npm) | Brand and edition colours, as JS and CSS variables | npm, from GitHub Packages |
+
+**Rule:** code moves here from the Suite **only when a second app needs it** (owner decision 2026-12-06), so neither
+product waits on the other. Licensing is first because Ecclesia needs it on day one.
+
+## Using it in an app
+
+**Composer** (the app's `composer.json`):
+
+```json
+"repositories": [{ "type": "vcs", "url": "https://github.com/washeeb/zionex-platform" }],
+"require": { "synclytics/zionex-platform": "^0.1" }
+```
+
+This repo is private, so Composer needs a GitHub token that can read it: on a PC, `composer config --global
+github-oauth.github.com <token>`; in GitHub Actions, a repository secret passed as `COMPOSER_AUTH`. Never commit the
+token.
+
+**npm** (the app's `.npmrc`):
+
+```
+@washeeb:registry=https://npm.pkg.github.com
+```
+
+then `npm install @washeeb/zionex-tokens`. Reading needs a token with `read:packages` (`NODE_AUTH_TOKEN`).
+
+### Licensing in a few lines
+
+```php
+use ZionEX\Platform\Licensing\{LicenceContext, LicenceRules, LicenseKey, LicenseException, Signer};
+
+$payload = LicenseKey::verify($keyText, Signer::keys(config('license.public_keys')));   // throws LicenseException
+$status = LicenceRules::evaluate($payload, new LicenceContext(
+    now: new DateTimeImmutable(), product: 'ecclesia', appName: 'ZionEX Ecclesia',
+    vendor: 'SyncLytics', vendorContact: 'SyncLytics (…)', installationId: $installationId, fingerprint: $fingerprint,
+    lastCheckin: $lastCheckin, movedSince: $movedSince,
+));
+// $status['state']: active | warning | grace | read_only; store $status['moved_since'] if it is new.
+```
+
+The rules do no database or network work: the app reads its own state and passes it in. They match the Suite's
+`LicenseManager` message for message; `LicenseKeyTest` checks a key signed by the Suite verifies here byte for byte.
+
+## Versions
+
+Semantic versioning, one version for the whole repo. An app pins `^0.x` and moves up on purpose, so a platform change
+never breaks an app by surprise. To release:
+
+1. Add `## X.Y.Z` to `CHANGELOG.md` and set `packages/tokens/package.json` to `X.Y.Z`.
+2. Merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow tests, publishes the npm package and makes the GitHub release. Composer reads the tag.
+
+## Development
+
+```
+composer install && vendor/bin/phpunit
+cd packages/tokens && npm test
+```
+
+## Decisions
+
+See `docs/decisions/`.
