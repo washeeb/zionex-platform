@@ -7,8 +7,11 @@
         "php": "^8.4",
         "ext-json": "*",
         "ext-sodium": "*",
+        "bacon/bacon-qr-code": "^3.0",
         "illuminate/database": "^13.0",
-        "illuminate/support": "^13.0"
+        "illuminate/support": "^13.0",
+        "pragmarx/google2fa-qrcode": "^3.0",
+        "spatie/laravel-passkeys": "^1.8"
     },
     "require-dev": {
         "orchestra/testbench": "^11.3",
