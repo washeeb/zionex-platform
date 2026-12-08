@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+
+# Left out of the Composer package an app installs
+/.github export-ignore
+/packages export-ignore
+/php/tests export-ignore
+/phpunit.xml export-ignore
+/docs export-ignore
