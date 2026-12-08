@@ -4,7 +4,7 @@ The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Eccle
 
 | Package | What it is | Install |
 |---|---|---|
-| `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder | Composer, from this Git repo |
+| `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder. `ZionEX\Platform\Identity`: authenticator app, codes by message, passkey options | Composer, from this Git repo |
 | `@washeeb/zionex-tokens` (npm) | Brand and edition colours, as JS and CSS variables | npm, from GitHub Packages |
 
 **Rule:** code moves here from the Suite **only when a second app needs it** (owner decision 2026-12-06), so neither

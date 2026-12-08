@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+- **Sign-in** (`ZionEX\Platform\Identity`), from the Suite and made general:
+  - `TwoStepUser`: what an app's user model provides (secret, recovery codes, "code by message").
+  - `AuthenticatorApp`: 16-character secret, QR code, codes accepted once (replay protection), 8 single-use
+    recovery codes kept hashed. Cache key prefixes in `zionex.identity.code_keys`.
+  - `SignInCode` + `CodeSender`: a six-digit code by the app's own channel, once, for 10 minutes, at most three
+    in 10 minutes; only its hash is kept, in the session.
+  - `TwoStep`: which second steps a person has (authenticator first), and 5 wrong tries then a wait.
+  - `Passkeys\RegisterOptions` / `AuthenticationOptions` for spatie/laravel-passkeys: the device must check the
+    person, and the passkey lives on the device.
+- Now requires `pragmarx/google2fa-qrcode`, `bacon/bacon-qr-code` and `spatie/laravel-passkeys`.
+
 ## 0.2.0
 
 ### Added
