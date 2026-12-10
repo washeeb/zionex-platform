@@ -1,0 +1,61 @@
+/* The ZionEX back office's page edges and shared touches (from the ZionEX Suite). Import once:
+   import '@washeeb/zionex-office-ui/styles.css' */
+html, body, #root { margin: 0; height: 100%; }
+body { font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+.zx-user-text { display: flex; flex-direction: column; align-items: flex-start; max-width: 160px; text-align: start; line-height: 1.2; }
+/* On a phone the person's button is just their picture: Fluent's 96px button minimum would push it over the search. */
+@media (max-width: 760px) { .zx-user-text { display: none; } .zx-user-button { min-width: 0; padding-inline: 2px; } }
+
+/* Artwork drawn inline: the SVG takes the box's height and keeps its shape. */
+.zx-art { display: inline-flex; align-items: center; line-height: 0; flex: 0 0 auto; }
+.zx-art > svg { height: 100%; width: auto; display: block; }
+.zx-product-logo { display: inline-flex; align-items: center; gap: .32em; white-space: nowrap; line-height: 1; }
+.zx-product-short { font-family: 'Sora', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; font-weight: 600; letter-spacing: .01em; }
+.zx-loader-wrap { display: inline-flex; }
+
+/* Status colours and a categorical set for charts, stepped separately for dark. */
+:root {
+  --zx-s1: #2a78d6; --zx-s2: #eb6834; --zx-s3: #1baf7a; --zx-s4: #eda100; --zx-s5: #e87ba4; --zx-s6: #008300; --zx-s7: #6250d6; --zx-s8: #e34948;
+  --zx-good: #1b8a4b; --zx-warn: #c26a00; --zx-bad: #c4314b;
+}
+:root[data-theme='dark'] {
+  --zx-s1: #3987e5; --zx-s2: #d95926; --zx-s3: #199e70; --zx-s4: #c98500; --zx-s5: #d55181; --zx-s6: #0ca30c; --zx-s7: #9085e9; --zx-s8: #e66767;
+  --zx-good: #0ca30c; --zx-warn: #e3a008; --zx-bad: #e66767;
+}
+/* Zoe's reminders lead with its gold rather than the Suite's orange. */
+:root[data-product='zoe'] { --zx-s2: #b8901c; }
+:root[data-product='zoe'][data-theme='dark'] { --zx-s2: #d9b13b; }
+
+/* Motion: things rise in once, and nothing moves for people who asked for less motion. */
+@keyframes zx-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes zx-fade { from { opacity: 0; } }
+.zx-rise { animation: zx-rise .35s ease-out both; }
+.zx-fade { animation: zx-fade .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .zx-rise, .zx-fade { animation: none; } }
+
+/* Tiles: the Suite's soft diagonal weave over each colour… */
+.zx-tile { position: relative; overflow: hidden; isolation: isolate; }
+.zx-tile::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .16; pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, #fff 0 1px, transparent 1px 9px), radial-gradient(120% 80% at 100% 0, rgba(255,255,255,.5), transparent 60%); }
+.zx-tile:hover::before { opacity: .26; }
+/* …and Zoe's stained glass: light falling through panes of a window, with a gold edge along the top. */
+.zx-tile[data-texture='glass']::before { opacity: .22;
+  background-image:
+    linear-gradient(118deg, rgba(255,255,255,.55) 0 16%, transparent 16% 34%, rgba(255,255,255,.22) 34% 47%, transparent 47%),
+    linear-gradient(62deg, transparent 0 58%, rgba(255,255,255,.35) 58% 71%, transparent 71%),
+    linear-gradient(160deg, transparent 0 70%, rgba(255,255,255,.18) 70%),
+    radial-gradient(90% 70% at 85% 0, rgba(255,235,170,.55), transparent 65%); }
+.zx-tile[data-texture='glass']::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--zx-gold, #C9A227); opacity: .9; }
+.zx-tile[data-texture='glass']:hover::before { opacity: .32; }
+
+/* A panel being dragged, and where it will land. */
+.zx-dragging { opacity: .45; }
+.zx-drop { outline: 2px dashed var(--zx-s1); outline-offset: 4px; border-radius: 10px; }
+
+/* Printing a page: the page alone, without the menu, the bars or the buttons. */
+@media print {
+  body { overflow: visible; }
+  [data-look] > nav, [data-look] header, [data-edge], .fui-Button, .fui-MenuButton { display: none !important; }
+  [data-zx-main], [data-zx-main] * { overflow: visible !important; }
+}

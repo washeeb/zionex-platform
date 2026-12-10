@@ -1,7 +1,7 @@
 {
   "name": "@washeeb/zionex-tokens",
-  "version": "0.3.0",
-  "description": "ZionEX design tokens: brand and edition colours as JS and CSS variables.",
+  "version": "0.4.0",
+  "description": "ZionEX design tokens: brand, edition and product colours as JS and CSS variables, and the logo artwork for each.",
   "license": "UNLICENSED",
   "type": "module",
   "main": "./dist/index.js",
@@ -9,7 +9,9 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./tokens.json"
+    "./tokens.json": "./tokens.json",
+    "./artwork/*": { "types": "./dist/artwork/*/index.d.ts", "default": "./dist/artwork/*/index.js" },
+    "./artwork-files/*": "./dist/artwork/*"
   },
   "files": ["dist", "tokens.json"],
   "scripts": {

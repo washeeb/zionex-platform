@@ -8,7 +8,7 @@ use DateTimeImmutable;
  * What an app knows about itself when it judges its licence. The app reads these from its own database and build;
  * LicenceRules does no input or output of its own.
  *
- * - product / productNames: this app's product key (zionex, ecclesia) and every product's display name.
+ * - product / productNames: this app's product key (zionex, zoe) and every product's display name.
  * - appName: the name this copy shows (ZionEX Pharmacy), for messages.
  * - edition: this copy's edition key (suite = every edition), its industry (null for the Suite) and the modules its
  *   build contains (null = all). editionNames gives every edition's display name; moduleNames every module's.

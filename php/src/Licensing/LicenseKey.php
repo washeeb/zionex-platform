@@ -9,7 +9,7 @@ namespace ZionEX\Platform\Licensing;
  *   {v, kid, license_id, customer, installation_id, fingerprint, issued_at, expires_at, grace_days, checkin_days,
  *    server_url, limits: {branches, devices, users}, features: [...], modules: [...], product?, edition?, dev?}
  *
- * A limit of null means unlimited. product (zionex, ecclesia, …) and edition (suite, pharmacy, …) are written only
+ * A limit of null means unlimited. product (zionex, zoe, …) and edition (suite, pharmacy, …) are written only
  * when chosen; a key without them is a ZionEX Suite key.
  */
 final class LicenseKey

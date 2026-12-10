@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+- **`@washeeb/zionex-office-ui`**, a new npm package: the ZionEX back office's look and building blocks, taken from
+  the Suite and made shared, so every ZionEX product looks like ZionEX in its own variation.
+  - The frame (`Shell`) in both looks (menu across the top or at the side; a phone always gets the top), with the
+    organisation's name and logo first and "Powered by" the product, search (Ctrl+K or /) over pages, actions and
+    records, Create, To-do, Recent pages, Favourites, the calculator, the bell and the person's menu.
+  - `ZionexProvider` (theme with WCAG contrast, light and dark), `AuthFrame` (sign-in page), `ReportProblem`,
+    connection notices, the unsaved-changes question, idle sign-out helpers.
+  - Pages: `PageBody`, `PageHead`, `Card`, `Figures`, `DataTable`, `Pager`, `FilterPanel`, `ExportMenu`,
+    `SaveBar` (pinned flush), `useLoad`.
+  - The portal (`PortalBoard`, `Tiles`, `Reminders`): panels each person drags, hides and arranges.
+  - `variation(key, artwork)`: the Suite (Business Portal, woven tiles) and **ZionEX Zoe** (Church Portal, wine to
+    navy band, gold marker, stained-glass tiles, menu at the side).
+- **Tokens:** `products.zoe` (wine `#9F1239`, gold `#C9A227`, symbol: cross), `look(key)`, CSS for
+  `[data-product="zoe"]`, and artwork per product and edition under `@washeeb/zionex-tokens/artwork/<key>`
+  (marks, logos, loader; Zoe's has a cross cut from the centre module).
+- The repo is an npm workspace (`npm test` at the root runs both packages); CI runs it, and a release publishes
+  both packages.
+
+### Changed
+- The church app is **ZionEX Zoe** (it was ZionEX Ecclesia): product key `zoe` in comments and tests.
+
 ## 0.3.0
 
 ### Added
