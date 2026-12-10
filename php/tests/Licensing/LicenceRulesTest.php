@@ -24,7 +24,7 @@ final class LicenceRulesTest extends TestCase
     private function ctx(array $more = []): LicenceContext
     {
         return new LicenceContext(...$more + ['now' => $this->at('2027-01-10 09:00'), 'product' => 'zionex', 'appName' => 'ZionEX Suite',
-            'vendor' => 'SyncLytics', 'vendorContact' => 'SyncLytics (024 000 0000)', 'productNames' => ['zionex' => 'ZionEX', 'ecclesia' => 'ZionEX Ecclesia'],
+            'vendor' => 'SyncLytics', 'vendorContact' => 'SyncLytics (024 000 0000)', 'productNames' => ['zionex' => 'ZionEX', 'zoe' => 'ZionEX Zoe'],
             'editionNames' => ['suite' => 'ZionEX Suite', 'pharmacy' => 'ZionEX Pharmacy', 'restaurant' => 'ZionEX Restaurant'],
             'moduleNames' => ['pharmacy' => 'Pharmacy', 'storefront' => 'Online store'], 'installationId' => 'inst-1', 'fingerprint' => 'fp-1']);
     }
@@ -49,9 +49,9 @@ final class LicenceRulesTest extends TestCase
 
     public function test_a_key_for_another_product_or_edition_is_read_only(): void
     {
-        $s = LicenceRules::evaluate($this->key(['product' => 'ecclesia']), $this->ctx());
+        $s = LicenceRules::evaluate($this->key(['product' => 'zoe']), $this->ctx());
         $this->assertSame('read_only', $s['state']);
-        $this->assertSame('This licence key is for ZionEX Ecclesia, not ZionEX Suite. Ask SyncLytics (024 000 0000) for the key for this software.', $s['message']);
+        $this->assertSame('This licence key is for ZionEX Zoe, not ZionEX Suite. Ask SyncLytics (024 000 0000) for the key for this software.', $s['message']);
 
         $pharmacy = ['edition' => 'pharmacy', 'editionIndustry' => 'pharmacy', 'editionModules' => ['core', 'pharmacy'], 'appName' => 'ZionEX Pharmacy'];
         $s = LicenceRules::evaluate($this->key(['product' => 'zionex', 'edition' => 'restaurant', 'modules' => ['restaurant']]), $this->ctx($pharmacy));

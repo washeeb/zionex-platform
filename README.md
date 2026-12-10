@@ -1,14 +1,15 @@
 # ZionEX Platform
 
-The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Ecclesia. Private to SyncLytics.
+The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Zoe. Private to SyncLytics.
 
 | Package | What it is | Install |
 |---|---|---|
 | `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder. `ZionEX\Platform\Identity`: authenticator app, codes by message, passkey options | Composer, from this Git repo |
-| `@washeeb/zionex-tokens` (npm) | Brand and edition colours, as JS and CSS variables | npm, from GitHub Packages |
+| `@washeeb/zionex-tokens` (npm) | Brand, edition and product colours as JS and CSS variables, and each one's artwork (marks, logos, loader) | npm, from GitHub Packages |
+| `@washeeb/zionex-office-ui` (npm) | The ZionEX back office (React + Fluent UI 9): frame, search, portal, lists, forms, sign-in page; each product in its own variation | npm, from GitHub Packages |
 
 **Rule:** code moves here from the Suite **only when a second app needs it** (owner decision 2026-12-06), so neither
-product waits on the other. Licensing is first because Ecclesia needs it on day one.
+product waits on the other. Licensing is first because Zoe needs it on day one.
 
 ## Using it in an app
 
@@ -29,7 +30,7 @@ token.
 @washeeb:registry=https://npm.pkg.github.com
 ```
 
-then `npm install @washeeb/zionex-tokens`. Reading needs a token with `read:packages` (`NODE_AUTH_TOKEN`).
+then `npm install @washeeb/zionex-tokens @washeeb/zionex-office-ui`. Reading needs a token with `read:packages` (`NODE_AUTH_TOKEN`).
 
 ### Licensing in a few lines
 
@@ -38,7 +39,7 @@ use ZionEX\Platform\Licensing\{LicenceContext, LicenceRules, LicenseKey, License
 
 $payload = LicenseKey::verify($keyText, Signer::keys(config('license.public_keys')));   // throws LicenseException
 $status = LicenceRules::evaluate($payload, new LicenceContext(
-    now: new DateTimeImmutable(), product: 'ecclesia', appName: 'ZionEX Ecclesia',
+    now: new DateTimeImmutable(), product: 'zoe', appName: 'ZionEX Zoe',
     vendor: 'SyncLytics', vendorContact: 'SyncLytics (…)', installationId: $installationId, fingerprint: $fingerprint,
     lastCheckin: $lastCheckin, movedSince: $movedSince,
 ));
@@ -66,15 +67,26 @@ $recorder->save(Actor::system($churchId, 'Installer'), $assembly, 'assembly.crea
 Semantic versioning, one version for the whole repo. An app pins `^0.x` and moves up on purpose, so a platform change
 never breaks an app by surprise. To release:
 
-1. Add `## X.Y.Z` to `CHANGELOG.md` and set `packages/tokens/package.json` to `X.Y.Z`.
+1. Add `## X.Y.Z` to `CHANGELOG.md` and set `packages/tokens/package.json` and `packages/office-ui/package.json` to `X.Y.Z`.
 2. Merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. The Release workflow tests, publishes the npm package and makes the GitHub release. Composer reads the tag.
+3. The Release workflow tests, publishes both npm packages and makes the GitHub release. Composer reads the tag.
 
 ## Development
 
 ```
 composer install && vendor/bin/phpunit
-cd packages/tokens && npm test
+npm install && npm test        # both npm packages, from the root
+```
+
+### The office look in an app
+
+```tsx
+import '@washeeb/zionex-office-ui/styles.css'
+import * as artwork from '@washeeb/zionex-tokens/artwork/zoe'
+import { variation, ZionexProvider, Shell } from '@washeeb/zionex-office-ui'
+
+const ZOE = variation('zoe', artwork)
+// <ZionexProvider variation={ZOE} dark={dark}><Shell variation={ZOE} … /></ZionexProvider>
 ```
 
 ## Decisions

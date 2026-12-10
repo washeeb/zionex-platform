@@ -43,14 +43,15 @@ jobs:
       - run: vendor/bin/phpunit
       - run: composer audit
 
-  tokens:
+  npm:
+    # Both npm packages from the workspace root: tokens builds first (the office UI uses its artwork), then the office
+    # UI is type-checked, tested, built and loaded in plain Node.
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/tokens
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm ci
       - run: npm test
+      - run: npm audit --omit=dev

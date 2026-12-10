@@ -1,13 +1,13 @@
 # Starting the ZionEX Platform (2026-12-08)
 
 **Asked:** step 3 of the product-line plan (Suite repo `docs/decisions/2026-12-06-zionex-product-line.md`): shared
-packages that the Suite and ZionEX Ecclesia both use.
+packages that the Suite and ZionEX Zoe both use.
 
 **Decided (owner, 2026-12-08):**
-- The first release holds the repo, its packaging and release process, and **licensing** only, because Ecclesia needs
+- The first release holds the repo, its packaging and release process, and **licensing** only, because Zoe needs
   licensing on day one. Other parts (sign-in, roles, audit and outbox, sync, notifications, the Fluent shell) move when
-  Ecclesia needs them.
-- **The Suite keeps its own licensing code for now.** It switches to this package in a later step, once Ecclesia has
+  Zoe needs them.
+- **The Suite keeps its own licensing code for now.** It switches to this package in a later step, once Zoe has
   proven it. Why: client releases stay untouched, and the Suite's public CI does not yet need a token for this private
   repo. Until then the two copies must agree; `LicenseKeyTest` holds a key signed by the Suite to prove the bytes match.
 
@@ -23,4 +23,4 @@ packages that the Suite and ZionEX Ecclesia both use.
   apps that install it). CI runs `composer audit` on a fresh install.
 - **The tokens package holds a copy of the edition colours** from the Suite's `branding/product/brand.json`. When the
   Suite moves to the package it reads them from here and its copy goes.
-- Ecclesia's own colours are not added yet: they are chosen with its brand.
+- Zoe's own colours are not added yet: they are chosen with its brand.

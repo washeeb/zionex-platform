@@ -1,7 +1,7 @@
 name: Release
 
-# Push a tag vX.Y.Z after adding the "## X.Y.Z" section to CHANGELOG.md and setting packages/tokens/package.json to
-# the same version. Composer reads the tag straight from Git; npm packages go to GitHub Packages.
+# Push a tag vX.Y.Z after adding the "## X.Y.Z" section to CHANGELOG.md and setting both npm packages
+# (packages/tokens, packages/office-ui) to the same version. Composer reads the tag straight from Git; npm packages go to GitHub Packages.
 on:
   push:
     tags: ['v*.*.*']
@@ -18,7 +18,9 @@ jobs:
       - name: Versions agree with the tag
         run: |
           v="${GITHUB_REF_NAME#v}"
-          test "$(node -p "require('./packages/tokens/package.json').version")" = "$v" || { echo "packages/tokens/package.json is not $v"; exit 1; }
+          for p in tokens office-ui; do
+            test "$(node -p "require('./packages/$p/package.json').version")" = "$v" || { echo "packages/$p/package.json is not $v"; exit 1; }
+          done
           grep -q "^## $v" CHANGELOG.md || { echo "CHANGELOG.md has no '## $v' section"; exit 1; }
       - uses: shivammathur/setup-php@v2
         with:
@@ -31,8 +33,14 @@ jobs:
           node-version: '24'
           registry-url: 'https://npm.pkg.github.com'
           scope: '@washeeb'
+      - run: npm ci && npm test
+      # Tokens first: the office UI depends on this version of them.
       - run: npm publish
         working-directory: packages/tokens
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm publish
+        working-directory: packages/office-ui
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: GitHub release with this version's changelog

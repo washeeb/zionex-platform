@@ -1,0 +1,9 @@
+{
+  "name": "zionex-platform",
+  "private": true,
+  "description": "Workspace for the ZionEX Platform's npm packages (packages/*). The PHP package is composer.json.",
+  "workspaces": ["packages/tokens", "packages/office-ui"],
+  "scripts": {
+    "test": "npm test --workspaces"
+  }
+}
