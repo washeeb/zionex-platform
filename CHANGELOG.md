@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0
+
+### Added
+- **Package files on every release.** The GitHub release carries `zionex-platform-<version>.zip` (the Composer
+  package, for a Composer "artifact" repository) and both npm package files. An app can keep them in its own
+  repository, so its client servers and CI need no access to this private repository (the Suite does, owner
+  2026-12-11). Built by `scripts/composer_artifact.py`; the same commit gives the same file.
+
+### Changed
+- **`zionex.migrations`** (default `true`): an app that already has its own audit and outbox tables (the Suite) sets
+  it to `false` in its `config/zionex.php`, and the platform's are not created. Apps that use them change nothing.
+- Both npm packages are 0.6.0; the office UI needs tokens ^0.6.0.
+
 ## 0.5.0
 
 ### Added
