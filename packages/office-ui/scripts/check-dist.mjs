@@ -4,4 +4,6 @@ const ui = await import(new URL('../dist/index.js', import.meta.url).href)
 if (typeof ui.Shell !== 'function' || typeof ui.variation !== 'function') {
   throw new Error('dist/index.js loaded but is missing its exports')
 }
-console.log(`dist loads in Node: ${Object.keys(ui).length} exports`)
+const words = await import(new URL('../dist/words.js', import.meta.url).href)
+if (words.count(3, 'line') !== '3 lines') throw new Error('dist/words.js loaded but counts wrongly')
+console.log(`dist loads in Node: ${Object.keys(ui).length} exports, and words`)
