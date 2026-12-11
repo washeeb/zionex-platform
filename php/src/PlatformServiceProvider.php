@@ -9,7 +9,8 @@ use ZionEX\Platform\Audit\Recorder;
 
 /**
  * Laravel wiring: the platform's config (config/zionex.php in the app overrides it) and its migrations (audit trail
- * and outbox). Licensing needs neither and works without Laravel.
+ * and outbox), unless the app has its own and sets zionex.migrations to false. Licensing needs neither and works
+ * without Laravel.
  */
 final class PlatformServiceProvider extends ServiceProvider
 {
@@ -23,7 +24,9 @@ final class PlatformServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        if ($this->app['config']->get('zionex.migrations', true)) {
+            $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        }
         $this->publishes([__DIR__.'/../config/zionex.php' => config_path('zionex.php')], 'zionex-config');
     }
 }

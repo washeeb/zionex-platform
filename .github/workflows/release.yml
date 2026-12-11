@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag vX.Y.Z after adding the "## X.Y.Z" section to CHANGELOG.md and setting both npm packages
-# (packages/tokens, packages/office-ui) to the same version. Composer reads the tag straight from Git; npm packages go to GitHub Packages.
+# (packages/tokens, packages/office-ui) to the same version. Composer reads the tag straight from Git; npm packages go to GitHub Packages;
+# the release also carries the Composer package file and both npm package files (scripts/composer_artifact.py).
 on:
   push:
     tags: ['v*.*.*']
@@ -43,10 +44,18 @@ jobs:
         working-directory: packages/office-ui
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: GitHub release with this version's changelog
+      # The package files, attached to the release: apps that keep the platform inside their own repository (the
+      # Suite) take these, so their client servers and CI need no access to this private repository.
+      - name: Package files
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          python3 scripts/composer_artifact.py "$v" --out dist
+          npm pack --workspaces --pack-destination dist
+          ls -l dist
+      - name: GitHub release with this version's changelog and package files
         run: |
           v="${GITHUB_REF_NAME#v}"
           awk -v v="## $v" '$0 ~ "^"v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "ZionEX Platform $v" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" --title "ZionEX Platform $v" --notes-file notes.md dist/*
         env:
           GH_TOKEN: ${{ github.token }}

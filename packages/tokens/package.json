@@ -1,6 +1,6 @@
 {
   "name": "@washeeb/zionex-tokens",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "ZionEX design tokens: brand, edition and product colours as JS and CSS variables, and the logo artwork for each.",
   "license": "UNLICENSED",
   "type": "module",
