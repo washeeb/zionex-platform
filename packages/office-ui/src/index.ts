@@ -22,3 +22,4 @@ export {
   PortalBoard, Tiles, Reminders, greeting, normalize, standardLayout, move, nudge, column, withCols,
   type PortalLayout, type Placed, type Tile, type PanelDef, type Reminder,
 } from './portal/Portal.js'
+export * as words from './words.js'

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+- **Counted words** (owner 2026-12-11, after a review queue said "1 line(s) sold at a price different from the current
+  one" and nobody could tell which line): `ZionEX\Platform\Support\Words` (PHP) and
+  `@washeeb/zionex-office-ui/words` (browser, no React; also `words` from the package root). `count(3, 'line')` →
+  "3 lines", `verb(n, 'has', 'have')`, `list([...])` → "A, B and 4 more", `qty('-2.000', 'BOX')` → "-2 BOX",
+  `fit(text, 255)` cuts at a word. Every ZionEX product says "1 line" or "3 lines", never "line(s)".
+
+### Changed
+- Both npm packages are 0.5.0; the office UI needs tokens ^0.5.0.
+
 ## 0.4.0
 
 ### Added
