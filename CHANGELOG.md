@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0
+
+### Added
+- **Backups** (`ZionEX\Platform\Backup`), taken from the Suite so every ZionEX app backs up the same way (ZionEX Zoe
+  first, owner 2026-12-12). `BackupArchive` makes one encrypted file holding the database (pg_dump), the server's
+  `.env` and the app's files; `verify` checks it, `drill` restores it into a scratch database and compares row counts,
+  `restore` puts it back. `BackupCrypto` is the Suite's format (Argon2id and XChaCha20-Poly1305, "SYNBAK1"), so a
+  backup made by either app reads in both. `PgTools` runs PostgreSQL's tools with the password kept off the command
+  line. The app keeps the list of runs, the passphrase, the schedule and who may ask.
+- A backup that names a file outside its own folders is refused before anything is written.
+
+### Changed
+- Needs `symfony/process` (every Laravel app already has it). Both npm packages are 0.7.0; the office UI needs
+  tokens ^0.7.0.
+
 ## 0.6.0
 
 ### Added
