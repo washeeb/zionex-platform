@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- Licence messages: `LicenceContext` takes `licencePage` (where the app shows the licence, default "Settings → Licence")
+  and `serverName` (default "head office"), so each app's messages use its own menu words. Zoe passes
+  "Church → Licence" and "the server".
+
 ## 0.7.0
 
 ### Added

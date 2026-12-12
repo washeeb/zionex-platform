@@ -78,22 +78,22 @@ final class LicenceRules
 
         if ($c->installationId !== null) {
             if (($p['installation_id'] ?? null) !== $c->installationId) {
-                $readOnly[] = "This licence was issued for a different installation. {$ask} for a key for this one (Settings → Licence shows its code).";
+                $readOnly[] = "This licence was issued for a different installation. {$ask} for a key for this one ({$c->licencePage} shows its code).";
             }
             $fp = $p['fingerprint'] ?? null;
             if (! empty($fp) && $fp !== 'unknown' && $c->fingerprint !== 'unknown' && $fp !== $c->fingerprint) {
                 $since = $status['moved_since'] ??= $now;
                 $until = $since->modify("+{$grace} days");
-                $msg = "The software is now running on a different server. Ask {$c->vendorContact} to re-activate it (Settings → Licence)";
+                $msg = "The software is now running on a different server. Ask {$c->vendorContact} to re-activate it ({$c->licencePage})";
                 $now >= $until ? $readOnly[] = "{$msg}." : $warnings[] = "{$msg} before {$day($until)}.";
             }
             if (! empty($p['server_url']) && ! empty($p['checkin_days']) && $c->lastCheckin !== null) {
                 $last = $c->lastCheckin;
                 $due = $last->modify('+'.(int) $p['checkin_days'].' days');
                 if ($now >= $due->modify("+{$grace} days")) {
-                    $readOnly[] = "The licence server has not been reached since {$day($last)}. Connect head office to the internet to continue.";
+                    $readOnly[] = "The licence server has not been reached since {$day($last)}. Connect {$c->serverName} to the internet to continue.";
                 } elseif ($now >= $due) {
-                    $warnings[] = "The licence server has not been reached since {$day($last)}. Connect head office to the internet before {$day($due->modify("+{$grace} days"))}.";
+                    $warnings[] = "The licence server has not been reached since {$day($last)}. Connect {$c->serverName} to the internet before {$day($due->modify("+{$grace} days"))}.";
                 }
             }
         }

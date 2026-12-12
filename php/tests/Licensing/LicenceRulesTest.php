@@ -84,6 +84,13 @@ final class LicenceRulesTest extends TestCase
         $this->assertSame('warning', LicenceRules::evaluate($checkin, $this->ctx(['lastCheckin' => $this->at('2026-12-01')]))['state']);
         $this->assertTrue(LicenceRules::evaluate($checkin, $this->ctx(['lastCheckin' => $this->at('2026-11-01')]))['read_only']);
 
+        // The default words are the Suite's; an app gives its own (Zoe: Church → Licence, the server).
+        $this->assertStringContainsString('Connect head office to the internet', LicenceRules::evaluate($checkin, $this->ctx(['lastCheckin' => $this->at('2026-12-01')]))['message']);
+        $zoe = ['licencePage' => 'Church → Licence', 'serverName' => 'the server'];
+        $this->assertStringContainsString('Connect the server to the internet', LicenceRules::evaluate($checkin, $this->ctx($zoe + ['lastCheckin' => $this->at('2026-12-01')]))['message']);
+        $this->assertStringContainsString('(Church → Licence shows its code)', LicenceRules::evaluate($this->key(), $this->ctx($zoe + ['installationId' => 'inst-2']))['message']);
+        $this->assertStringContainsString('re-activate it (Church → Licence)', LicenceRules::evaluate($this->key(), $this->ctx($zoe + ['fingerprint' => 'fp-2']))['message']);
+
         $branch = $this->ctx(['installationId' => null, 'fingerprint' => 'fp-9', 'lastCheckin' => $this->at('2026-01-01')]);
         $this->assertSame('active', LicenceRules::evaluate($checkin, $branch)['state'], 'a branch server takes head office\'s licence as it is');
     }
