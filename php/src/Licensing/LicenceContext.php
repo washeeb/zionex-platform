@@ -17,6 +17,8 @@ use DateTimeImmutable;
  * - movedSince: when this installation first saw a different machine fingerprint (null if never).
  * - lastCheckin: the last time the licence server answered (or the activation time).
  * - tampered: the app's own release-manifest check failed.
+ * - licencePage: where the app shows the licence and the installation code, in its own menu words (Church → Licence).
+ * - serverName: what the app calls the server that checks in, for "connect … to the internet" (head office, the server).
  */
 final readonly class LicenceContext
 {
@@ -46,6 +48,8 @@ final readonly class LicenceContext
         public ?string $revokedMessage = null,
         public bool $tampered = false,
         public int $warnDays = 30,
+        public string $licencePage = 'Settings → Licence',
+        public string $serverName = 'head office',
     ) {}
 
     public function moduleName(string $module): string
