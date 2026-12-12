@@ -11,7 +11,8 @@
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
         "pragmarx/google2fa-qrcode": "^3.0",
-        "spatie/laravel-passkeys": "^1.8"
+        "spatie/laravel-passkeys": "^1.8",
+        "symfony/process": "^7.4 || ^8.0"
     },
     "require-dev": {
         "orchestra/testbench": "^11.3",

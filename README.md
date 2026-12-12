@@ -4,7 +4,7 @@ The parts every ZionEX app shares: the Suite (and its editions) and ZionEX Zoe. 
 
 | Package | What it is | Install |
 |---|---|---|
-| `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder. `ZionEX\Platform\Identity`: authenticator app, codes by message, passkey options | Composer, from this Git repo |
+| `synclytics/zionex-platform` (Composer) | PHP 8.4, Laravel 13. `ZionEX\Platform\Licensing`: licence keys, installation codes and the licence rules. `ZionEX\Platform\Audit`: audit trail, outbox and the recorder. `ZionEX\Platform\Identity`: authenticator app, codes by message, passkey options. `ZionEX\Platform\Backup`: encrypted backups, checks, restore drill and restore | Composer, from this Git repo |
 | `@washeeb/zionex-tokens` (npm) | Brand, edition and product colours as JS and CSS variables, and each one's artwork (marks, logos, loader) | npm, from GitHub Packages |
 | `@washeeb/zionex-office-ui` (npm) | The ZionEX back office (React + Fluent UI 9): frame, search, portal, lists, forms, sign-in page; each product in its own variation | npm, from GitHub Packages |
 
@@ -48,6 +48,21 @@ $status = LicenceRules::evaluate($payload, new LicenceContext(
 
 The rules do no database or network work: the app reads its own state and passes it in. They match the Suite's
 `LicenseManager` message for message; `LicenseKeyTest` checks a key signed by the Suite verifies here byte for byte.
+
+### Backups in a few lines
+
+```php
+use ZionEX\Platform\Backup\{BackupArchive, PgTools};
+
+$c = config('database.connections.pgsql');
+$archive = new BackupArchive(new PgTools($c, (string) config('backup.pg_bin')));
+$made = $archive->make($file, $passphrase, $workDir, ['files_dir' => storage_path('app'), 'skip' => ['backups'],
+    'env_file' => base_path('.env'), 'counted' => ['members', 'gifts'], 'manifest' => ['app' => 'ZionEX Zoe']]);
+$archive->verify($file, $passphrase, $workDir);   // readable, checksum right, pg_restore can read the dump
+$archive->drill($file, $passphrase, $workDir);    // ['ok' => true, 'counts' => ['members' => [120, 120], …]]
+```
+
+Every method throws `BackupException` with words for the person who asked. The work folder is removed afterwards.
 
 ### Audit trail and outbox
 
