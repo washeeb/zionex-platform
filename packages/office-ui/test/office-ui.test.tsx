@@ -22,7 +22,7 @@ describe('variations', () => {
   it('each product keeps the ZionEX look with its own colours, names and touches', () => {
     expect(zoe.name).toBe('ZionEX Zoe')
     expect(zoe.short).toBe('Zoe')
-    expect(zoe.colour).toBe('#9F1239')
+    expect(zoe.colour).toBe('#0284C7')
     expect(zoe.highlight).toBe('#C9A227') // gold marks the current menu item
     expect(zoe.portal).toBe('Church Portal')
     expect(zoe.texture).toBe('glass')
@@ -38,6 +38,26 @@ describe('variations', () => {
       expect(contrast(t.light.colorBrandForegroundLink, t.light.colorNeutralBackground1)).toBeGreaterThanOrEqual(MIN_CONTRAST)
       expect(contrast(t.dark.colorBrandForegroundLink, t.dark.colorNeutralBackground1)).toBeGreaterThanOrEqual(MIN_CONTRAST)
       expect(contrast(t.dark.colorNeutralForegroundOnBrand, t.dark.colorBrandBackground)).toBeGreaterThanOrEqual(MIN_CONTRAST)
+    }
+  })
+
+  it('uses slate surfaces in every app: never pure black, cards lighter than the page in dark, every text colour readable', () => {
+    for (const hex of ['#0284C7', '#06AAAA', '#031E4C', '#FDE047']) { // Zoe, the Suite, a navy church, a pale yellow church
+      const t = themes(hex)
+      expect(t.light.colorNeutralBackground2).toBe('#F8FAFC')
+      expect(t.light.colorNeutralBackground1).toBe('#FFFFFF')
+      expect(t.dark.colorNeutralBackground2).toBe('#0F172A')
+      expect(t.dark.colorNeutralBackground1).toBe('#1E293B')
+      for (const theme of [t.light, t.dark]) {
+        const all = JSON.stringify(theme).toLowerCase()
+        expect(all).not.toContain('"#000000"')
+        for (const fg of ['colorNeutralForeground1', 'colorNeutralForeground2', 'colorNeutralForeground3', 'colorBrandForegroundLink'] as const) {
+          for (const bg of ['colorNeutralBackground1', 'colorNeutralBackground2'] as const) {
+            expect(contrast(theme[fg], theme[bg]), `${hex} ${fg} on ${bg}`).toBeGreaterThanOrEqual(MIN_CONTRAST)
+          }
+        }
+        expect(contrast(theme.colorNeutralForegroundOnBrand, theme.colorBrandBackground)).toBeGreaterThanOrEqual(MIN_CONTRAST)
+      }
     }
   })
 })

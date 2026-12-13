@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0
+
+### Changed
+- **Calm slate surfaces in every ZionEX app** (owner 2026-12-13): light pages soft off-white (#F8FAFC) with white
+  cards, slate borders (#E2E8F0) and deep-slate text (#0F172A, #475569); dark pages deep slate (#0F172A) with cards a
+  step lighter (#1E293B) and off-white and cool-grey text (#F1F5F9, #94A3B8). No pure black anywhere, the focus ring
+  and disabled controls included. Links in the organisation's colour now read on the page as well as on cards.
+- **ZionEX Zoe's colour is sky blue on slate** (#0284C7 light, #38BDF8 dark, icon #0C4A6E to #0F172A), gold kept as
+  its second colour; it was wine and maroon.
+
 ## 0.8.0
 
 ### Added

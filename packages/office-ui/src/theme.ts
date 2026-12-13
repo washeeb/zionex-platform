@@ -30,19 +30,20 @@ export function contrast(a: string, b: string): number {
  * The brand shade nearest to `from` that reads on `bg` (MIN_CONTRAST): lighter ones on a dark background, darker
  * ones on a light one; white or black when no shade does. The next one along is the hover shade.
  */
-function readable(brand: BrandVariants, bg: string, from: number, lighter: boolean): [string, string] {
+function readable(brand: BrandVariants, bgs: string[], from: number, lighter: boolean): [string, string] {
   const order = lighter ? STEPS.filter((k) => k >= from) : [...STEPS].reverse().filter((k) => k <= from)
-  const i = order.findIndex((k) => contrast(brand[k], bg) >= MIN_CONTRAST)
-  if (i < 0) return lighter ? ['#ffffff', '#ffffff'] : ['#000000', '#000000']
-  const next = order[i + 1] !== undefined && contrast(brand[order[i + 1]], bg) >= MIN_CONTRAST ? brand[order[i + 1]] : brand[order[i]]
+  const reads = (c: string) => Math.min(...bgs.map((bg) => contrast(c, bg))) >= MIN_CONTRAST
+  const i = order.findIndex((k) => reads(brand[k]))
+  if (i < 0) return lighter ? ['#ffffff', '#ffffff'] : [INK, INK]
+  const next = order[i + 1] !== undefined && reads(brand[order[i + 1]]) ? brand[order[i + 1]] : brand[order[i]]
   return [brand[order[i]], next]
 }
 
 /** Every Fluent token that writes text in the brand colour, set to shades that read on the theme's backgrounds. */
 function brandText(theme: Theme, brand: BrandVariants, lighter: boolean): Theme {
-  const bg = theme.colorNeutralBackground1 // cards and panels; the page behind them is a little darker (dark) or the same (light)
-  const [base, hover] = readable(brand, bg, lighter ? 110 : 80, lighter)
-  const [strong, strongHover] = readable(brand, bg, lighter ? 120 : 70, lighter)
+  const bgs = [theme.colorNeutralBackground1, theme.colorNeutralBackground2] // brand words read on the cards and on the page
+  const [base, hover] = readable(brand, bgs, lighter ? 110 : 80, lighter)
+  const [strong, strongHover] = readable(brand, bgs, lighter ? 120 : 70, lighter)
   return {
     ...theme,
     colorBrandForeground1: base, colorBrandForeground2: strong, colorBrandForeground2Hover: strongHover, colorBrandForeground2Pressed: strong,
@@ -65,7 +66,7 @@ function brandFill(theme: Theme, brand: BrandVariants, lighter: boolean): Theme 
   const bg = theme.colorNeutralBackground1
   // Shades moving away from the background: lighter in dark, darker in light.
   const order = (lighter ? STEPS.filter((k) => k >= 70) : [...STEPS].reverse().filter((k) => k <= 80)).map((k) => brand[k])
-  order.push(lighter ? '#ffffff' : '#000000')
+  order.push(lighter ? '#ffffff' : INK)
   const shades = (i: number) => [order[i], order[Math.min(i + 1, order.length - 1)], order[Math.min(i + 2, order.length - 1)]]
   const fits = (i: number) => contrast(order[i], bg) >= MIN_CONTROL_CONTRAST && Math.min(...shades(i).map((f) => contrast(textOn(shades(i)), f))) >= MIN_CONTRAST
   const i = Math.max(0, order.findIndex((_, n) => fits(n)))
@@ -79,6 +80,49 @@ function brandFill(theme: Theme, brand: BrandVariants, lighter: boolean): Theme 
   }
 }
 
+/** The darkest text: deep slate, never pure black (owner 2026-12-13). */
+const INK = '#0F172A'
+
+/**
+ * The surfaces of every ZionEX app (owner 2026-12-13): slate rather than Fluent's neutral greys. Light: a soft
+ * off-white page with white cards, slate borders and deep-slate text. Dark: deep slate, never black, cards a step
+ * lighter than the page (depth by lightness, not heavy shadows), off-white and cool-grey text.
+ */
+const SURFACES = {
+  light: {
+    page: ['#F8FAFC', '#F1F5F9', '#E2E8F0'], card: ['#FFFFFF', '#F1F5F9', '#E2E8F0'], sunk: ['#F1F5F9', '#E2E8F0', '#CBD5E1'], deeper: ['#E2E8F0', '#E2E8F0', '#CBD5E1'],
+    text: ['#0F172A', '#334155', '#475569', '#64748B'], stroke: ['#CBD5E1', '#E2E8F0', '#F1F5F9', '#64748B'], subtle: ['#F1F5F9', '#E2E8F0'],
+    disabled: ['#F1F5F9', '#94A3B8', '#E2E8F0'],
+  },
+  dark: {
+    page: ['#0F172A', '#1A2436', '#243047'], card: ['#1E293B', '#273449', '#334155'], sunk: ['#0B1222', '#111A2E', '#1A2436'], deeper: ['#334155', '#3B4A61', '#475569'],
+    text: ['#F1F5F9', '#CBD5E1', '#94A3B8', '#94A3B8'], stroke: ['#475569', '#334155', '#1E293B', '#94A3B8'], subtle: ['#273449', '#334155'],
+    disabled: ['#1A2436', '#64748B', '#334155'],
+  },
+} as const
+
+function surfaces(theme: Theme, dark: boolean): Theme {
+  const c = dark ? SURFACES.dark : SURFACES.light
+  const set = (name: string, [base, hover, pressed]: readonly string[]) => ({
+    [name]: base, [`${name}Hover`]: hover, [`${name}Pressed`]: pressed, [`${name}Selected`]: hover,
+  })
+  const text = (n: number, v: string) => ({ [`colorNeutralForeground${n}`]: v, [`colorNeutralForeground${n}Hover`]: v, [`colorNeutralForeground${n}Pressed`]: v, [`colorNeutralForeground${n}Selected`]: v })
+  return {
+    ...theme,
+    ...set('colorNeutralBackground1', c.card), ...set('colorNeutralBackground2', c.page), ...set('colorNeutralBackground3', c.sunk),
+    ...set('colorNeutralBackground4', c.sunk), ...set('colorNeutralBackground5', c.sunk), ...set('colorNeutralBackground6', c.deeper),
+    colorNeutralCardBackground: c.card[0], colorNeutralCardBackgroundHover: c.card[1], colorNeutralCardBackgroundPressed: c.card[2], colorNeutralCardBackgroundSelected: c.card[1],
+    ...text(1, c.text[0]), ...text(2, c.text[1]), ...text(3, c.text[2]), colorNeutralForeground4: c.text[3],
+    colorNeutralStroke1: c.stroke[0], colorNeutralStroke1Hover: c.stroke[3], colorNeutralStroke1Pressed: c.stroke[3], colorNeutralStroke1Selected: c.stroke[0],
+    colorNeutralStroke2: c.stroke[1], colorNeutralStroke3: c.stroke[2], colorNeutralStrokeAccessible: c.stroke[3],
+    colorSubtleBackgroundHover: c.subtle[0], colorSubtleBackgroundPressed: c.subtle[1], colorSubtleBackgroundSelected: c.subtle[0],
+    colorTransparentBackgroundHover: c.subtle[0], colorTransparentBackgroundPressed: c.subtle[1], colorTransparentBackgroundSelected: c.subtle[0],
+    colorNeutralBackgroundDisabled: c.disabled[0], colorNeutralForegroundDisabled: c.disabled[1], colorNeutralStrokeDisabled: c.disabled[2],
+    // The keyboard-focus ring keeps its two-colour look, with deep slate where Fluent uses black.
+    ...(dark ? { colorStrokeFocus1: INK } : { colorStrokeFocus2: INK }),
+  } as Theme
+}
+
 /**
  * Light and dark themes in the company's colour. Any brand colour works: words written in it (links, reminders,
  * figures) and controls filled with it always reach WCAG AA contrast, so a dark brand stays readable in dark and a pale
@@ -87,8 +131,8 @@ function brandFill(theme: Theme, brand: BrandVariants, lighter: boolean): Theme 
 export function themes(hex: string): { light: Theme; dark: Theme } {
   const brand = brandRamp(hex)
   return {
-    light: brandFill(brandText(createLightTheme(brand), brand, false), brand, false),
-    dark: brandFill(brandText(createDarkTheme(brand), brand, true), brand, true),
+    light: brandFill(brandText(surfaces(createLightTheme(brand), false), brand, false), brand, false),
+    dark: brandFill(brandText(surfaces(createDarkTheme(brand), true), brand, true), brand, true),
   }
 }
 
@@ -103,7 +147,7 @@ function luminance(hex: string): number {
 /** White or near-black, whichever reads better on all these shades (a button's normal, hover and pressed colours). */
 function textOn(fills: string[]): string {
   const worst = (text: string) => Math.min(...fills.map((f) => contrast(text, f)))
-  return worst('#ffffff') >= worst('#000000') ? '#ffffff' : '#000000'
+  return worst('#ffffff') >= worst(INK) ? '#ffffff' : INK
 }
 
 /** Text that reads on a colour: white on dark colours, near-black on light ones. */
@@ -112,7 +156,7 @@ export function onColor(hex: string): string {
     const s = c / 255
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
   })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#1b1b1f' : '#ffffff'
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? INK : '#ffffff'
 }
 
 /** A dark shade of the brand for the menu bar, when the company did not choose a menu colour. */

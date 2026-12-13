@@ -44,9 +44,10 @@ const OWN: Partial<Record<LookKey, Own>> = {
     texture: 'weave', portal: 'Business Portal', organisation: 'company', defaultLook: 'top', searchHint: 'pages, customers, products',
   },
   zoe: {
-    // Wine, navy and gold first (the product's own), then the jewel colours of a church window.
-    band: 'linear-gradient(135deg, #4C0519 0%, #2A0A1F 55%, #031E4C 100%)',
-    tiles: ['#9F1239', '#1E3A8A', '#8A6D1F', '#6B2150', '#0F5E5E', '#B5475F', '#4C3A8F', '#2E5D3A'],
+    // Sky blue on slate and gold first (the product's own, owner 2026-12-13: "Calm Slate"), then the jewel colours of a
+    // church window.
+    band: 'linear-gradient(135deg, #0C4A6E 0%, #0F172A 60%, #031E4C 100%)',
+    tiles: ['#0369A1', '#1E3A8A', '#8A6D1F', '#9F1239', '#0F766E', '#4C3A8F', '#B5475F', '#2E5D3A'],
     texture: 'glass', portal: 'Church Portal', organisation: 'church', defaultLook: 'side', searchHint: 'pages, people, places',
   },
 }
