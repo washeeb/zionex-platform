@@ -33,7 +33,7 @@ test('a product has its colours, its gold and its sign; look() finds editions an
   const { look, products } = await import('../dist/index.js')
   assert.equal(products.zoe.name, 'ZionEX Zoe')
   assert.equal(products.zoe.symbol, 'cross')
-  assert.equal(look('zoe').accent, '#0F766E')
+  assert.equal(look('zoe').accent, '#0284C7')
   assert.equal(look('pharmacy').accent, '#16A34A')
   assert.equal(look('nothing'), editions.suite)
   const accents = [...Object.values(editions), ...Object.values(products)].map((e) => e.accent)
@@ -42,7 +42,7 @@ test('a product has its colours, its gold and its sign; look() finds editions an
 
 test('the CSS sets a product under data-product, with its gold', () => {
   const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8')
-  assert.match(css, /\[data-product="zoe"\] \{\n {2}--zx-accent: #0F766E;[\s\S]*--zx-gold: #C9A227;/)
+  assert.match(css, /\[data-product="zoe"\] \{\n {2}--zx-accent: #0284C7;[\s\S]*--zx-gold: #C9A227;/)
 })
 
 test('the artwork: the Suite as drawn, an edition recoloured, a product with its cross cut out of the centre', async () => {
@@ -60,6 +60,6 @@ test('the artwork: the Suite as drawn, an edition recoloured, a product with its
     assert.equal((svg.match(/mask="url\(#zx-(loader-)?cross\)"/g) ?? []).length, 1, `${name}: the cross is on one module`)
   }
   assert.match(zoe.mark, /aria-label="ZionEX Zoe"/)
-  assert.match(zoe.mark, /stop-color="#115E59"/) // the deep teal tile
+  assert.match(zoe.mark, /stop-color="#0C4A6E"/) // the slate-blue tile
   assert.match(zoe.logo, /fill="#031E4C"/) // "Zion" stays navy
 })
