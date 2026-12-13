@@ -22,7 +22,7 @@ describe('variations', () => {
   it('each product keeps the ZionEX look with its own colours, names and touches', () => {
     expect(zoe.name).toBe('ZionEX Zoe')
     expect(zoe.short).toBe('Zoe')
-    expect(zoe.colour).toBe('#9F1239')
+    expect(zoe.colour).toBe('#0F766E')
     expect(zoe.highlight).toBe('#C9A227') // gold marks the current menu item
     expect(zoe.portal).toBe('Church Portal')
     expect(zoe.texture).toBe('glass')
