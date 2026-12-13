@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+### Added
+- **Backup destinations** (`ZionEX\Platform\Backup\Destinations`), taken from the Suite: copy a backup to a folder
+  (USB drive, second disk, network share), S3-compatible storage (Backblaze B2, Wasabi, AWS…), Google Drive or another
+  server by SFTP; list the copies there newest first, fetch one back, delete old ones, and `test` a destination by
+  writing and removing a small file. The app keeps its list of destinations (settings encrypted) and decides which
+  types it allows (the Suite: off-site copies are a paid add-on; Zoe: free, owner 2026-12-13).
+- Needs `illuminate/http`, `guzzlehttp/psr7` (2 or 3) and `phpseclib/phpseclib` 3.
+
 ## 0.7.1
 
 - Licence messages: `LicenceContext` takes `licencePage` (where the app shows the licence, default "Settings → Licence")
