@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1
+
+### Fixed
+- **Lists and dialogs read properly** (owner 2026-12-17): a table's columns take the room their content needs instead
+  of equal shares, so a long summary is no longer squeezed beside half-empty columns (cells wrap with `break-word`,
+  which leaves a column its natural width); a badge or a button keeps its words on one line inside its outline;
+  dialog buttons that do not fit move to a second row instead of breaking their words (`styles.css`).
+- **Amounts stay on one line**: `words.keepMoneyTogether` turns the space after a currency sign or code into a
+  no-break space ("GH₵ 15.00" never splits); `DataTable` applies it to its text cells.
+
 ## 0.9.0
 
 ### Changed

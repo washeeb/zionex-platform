@@ -34,3 +34,11 @@ export function list(items: string[], max = 3): string {
   if (xs.length > max) return `${xs.slice(0, max).join(', ')} and ${xs.length - max} more`
   return xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
 }
+
+/**
+ * Text from the server keeps an amount on one line: "GH₵ 15.00" never breaks after the sign (the space after a
+ * currency sign or code becomes a no-break space). Lists apply it to their text cells.
+ */
+export function keepMoneyTogether(text: string): string {
+  return text.replace(/(GH₵|₦|KSh|CFA|[$€£]|\b[A-Z]{3}) (?=-?\d)/g, '$1\u00a0')
+}
