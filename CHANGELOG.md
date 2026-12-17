@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.1
 
 ### Fixed
 - **Lists and dialogs read properly** (owner 2026-12-17): a table's columns take the room their content needs instead
