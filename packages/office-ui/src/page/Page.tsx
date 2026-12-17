@@ -9,6 +9,7 @@ import {
 } from '@fluentui/react-icons'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { saveAsked, setLeaveGuard } from '../unsaved.js'
+import { keepMoneyTogether } from '../words.js'
 
 /**
  * A bar fixed to the bottom of a scrolling page (a form's save bar), flush with the bottom and both sides: the page's
@@ -166,7 +167,12 @@ export function DataTable<T extends { id: string }>({ label, columns, rows, sort
                   <Checkbox aria-label="Tick this row" checked={selected.has(r.id)} onChange={(_, d) => onSelect([r.id], d.checked === true)} />
                 </TableCell>
               )}
-              {columns.map((c) => <TableCell key={c.key} className={mergeClasses(c.end && s.end)} style={{ overflowWrap: 'anywhere' }}>{c.render(r)}</TableCell>)}
+              {/* break-word, not anywhere: "anywhere" also shrinks a column's narrowest width to one letter, so a long
+                  summary was squeezed while other columns stood half empty. */}
+              {columns.map((c) => {
+                const cell = c.render(r)
+                return <TableCell key={c.key} className={mergeClasses(c.end && s.end)} style={{ overflowWrap: 'break-word' }}>{typeof cell === 'string' ? keepMoneyTogether(cell) : cell}</TableCell>
+              })}
             </TableRow>
           ))}
         </TableBody>
